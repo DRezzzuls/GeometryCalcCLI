@@ -1,12 +1,21 @@
 package shapes;
 
 
-public class RectangleShape extends Shape{
+public abstract class RectangleShape extends Shape{
 	// Сторона a
-	double aSide;
+	private double aSide;
 	// Сторона b
-	double bSide;	
+	private double bSide;	
 	
+	public RectangleShape() {
+		this.aSide = 0;
+		this.bSide = 0;
+	}
+	
+	public RectangleShape(double aSide, double bSide) {
+		this.aSide = aSide;
+		this.bSide = bSide;
+	}
 	
 	// Присвоить стороне a значение  
 	// TODO: Добавить валидацию аргумента перед присваиванием

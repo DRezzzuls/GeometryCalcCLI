@@ -1,14 +1,25 @@
 package shapes;
 
 
-public abstract class TriangleShape extends Shape{
+public abstract class TriangleShape extends Shape {
 	// Сторона a
-	protected double aSide;
+	private double aSide;
 	// Сторона b
-	protected double bSide;	
+	private double bSide;	
 	// Сторона c
-	protected double cSide;	
+	private double cSide;	
 	
+	public TriangleShape() {
+		this.aSide = 0;
+		this.bSide = 0;
+		this.cSide = 0;
+	}
+	
+	public TriangleShape(double aSide, double bSide, double cSide) {
+		this.aSide = aSide;
+		this.bSide = bSide;
+		this.cSide = cSide;
+	}
 	
 	// Присвоить стороне a значение  
 	// TODO: Добавить валидацию аргумента перед присваиванием

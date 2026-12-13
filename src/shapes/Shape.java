@@ -1,5 +1,6 @@
 package shapes;
 
+
 // Абстрактный класс геометрической фигуры
 abstract public class Shape {	
 	

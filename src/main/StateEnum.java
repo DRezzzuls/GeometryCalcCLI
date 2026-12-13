@@ -1,0 +1,12 @@
+package main;
+
+enum StateEnum { 
+	RUN,
+	TERMINATED,
+	
+	MAIN_MENU_PAGE,
+	NEXT_MENU_PAGE,
+	RECTANGLE_PAGE,
+	TRIANGLE_PAGE,
+	CIRCLE_PAGE,
+}
