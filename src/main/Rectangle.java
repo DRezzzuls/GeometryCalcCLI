@@ -7,7 +7,6 @@ import shapes.RectangleShape;
 public class Rectangle extends RectangleShape {
 	public Rectangle(double aSide, double bSide) {
 		super(aSide, bSide);
-		
 	}
 	
 	public void info() {
