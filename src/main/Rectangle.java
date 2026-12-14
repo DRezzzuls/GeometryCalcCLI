@@ -1,12 +1,13 @@
 package main;
 
+
 import shapes.RectangleShape;
 
 
-public class Rectangle extends RectangleShape{
-	
+public class Rectangle extends RectangleShape {
 	public Rectangle(double aSide, double bSide) {
 		super(aSide, bSide);
+		
 	}
 	
 	public void info() {
@@ -19,7 +20,7 @@ public class Rectangle extends RectangleShape{
 	}
 	
 	public void menu() {
-		System.out.println(
+		System.out.print(
 			"Выберите действие:\n" +
 			"1) Периметр P = 2(a + b)\n" +
 			"2) Площадь  S = a * b\n" +

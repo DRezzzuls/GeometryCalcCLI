@@ -1,11 +1,9 @@
 package main;
 
-import java.util.Scanner;
-
 import shapes.CircleShape;
 
-public class Circle extends CircleShape{
-	Scanner inScanner;
+
+public class Circle extends CircleShape {
 	
 	public Circle(double radius) {
 		super(radius);
@@ -21,7 +19,7 @@ public class Circle extends CircleShape{
 	}
 	
 	public void menu() {
-		System.out.println(
+		System.out.print(
 			"Выберите действие:\n" +
 			"1) Длинна окружности P = 2(a + b)\n" +
 			"2) Площадь  S = a * b\n" +

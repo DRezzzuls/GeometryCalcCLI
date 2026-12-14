@@ -4,7 +4,6 @@ import shapes.TriangleShape;
 
 
 public class Triangle extends TriangleShape {
-	
 	public Triangle(double aSide, double bSide, double cSide) {
 		super(aSide, bSide, cSide); 
 	}
@@ -21,7 +20,7 @@ public class Triangle extends TriangleShape {
 	}
 	
 	public void menu() {
-		System.out.println(
+		System.out.print(
 			"Выберите действие:\n" +
 			"1) Периметр P = a + b + c\n" +
 			"2) Площадь  S = p * (p − a) * (p − b) * (p − c)\n" +
