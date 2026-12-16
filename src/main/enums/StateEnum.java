@@ -1,6 +1,8 @@
-package main;
+package main.enums;
 
-enum StateEnum { 
+
+/* Перечисление валидных состояний приложения */
+public enum StateEnum { 
 	RUN,
 	INTERRUPT,
 	TERMINATED,
@@ -13,6 +15,4 @@ enum StateEnum {
 	RECTANGLE_CALC,
 	TRIANGLE_CALC,
 	CIRCLE_CALC,
-	
-	RETRY_ERROR
 }

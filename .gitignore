@@ -1,2 +1,5 @@
 .settings
 .metadata
+bin
+.classpath
+.project

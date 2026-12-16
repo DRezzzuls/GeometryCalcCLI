@@ -1,30 +1,49 @@
-package shapes;
+package main.models.AbstractShapes;
 
+
+/* Абстрактный класс RectangleShape родительский абстрактный класс Shape.
+ * 1) Реализует методы родительского класса (area, perimeter).
+ * 2) Принимает на вход начальные значения private-параметров.
+ * 2) setter-getter методы для работы с private-параметрами.
+ * 3) Содержит методы с реализацией расчетов и валидацией геометрической фигуры.
+ */
 
 public abstract class RectangleShape extends Shape{
+	
 	// Сторона a
 	private double aSide;
+	
 	// Сторона b
 	private double bSide;	
 	
-	public RectangleShape() {
-		this.aSide = 0;
-		this.bSide = 0;
-	}
 	
 	public RectangleShape(double aSide, double bSide) {
 		this.aSide = aSide;
 		this.bSide = bSide;
 	}
 	
+	
+	// Проверка равенства сторон (нужно для квадрата)
+	protected void validQuadrate(double aSide, double bSide) {
+		if (aSide != bSide) {
+			throw new IllegalArgumentException("Стороны прямоугольника не равны!\n");
+		}
+	}
+	
+	// Валидация отризательных параметров
+	protected void validAboveZero(double aSide, double bSide) {
+		if (aSide < 0 && bSide < 0) {
+			throw new IllegalArgumentException("Стороны прямоугольника не могут быть отрицательными!");
+		}
+	}
+	
+	
 	// Присвоить стороне a значение  
-	// TODO: Добавить валидацию аргумента перед присваиванием
 	public void setSideA(double aSide) {
 		this.aSide = aSide;
 	}
 	
 	// Присвоить стороне b значение 
-	// TODO: Добавить валидацию аргумента перед присваиванием
 	public void setSideB(double bSide) {
 		this.bSide = bSide;
 	}

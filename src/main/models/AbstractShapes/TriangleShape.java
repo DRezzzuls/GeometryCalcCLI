@@ -1,19 +1,24 @@
-package shapes;
+package main.models.AbstractShapes;
 
+
+/* Абстрактный класс TriangleShape родительский абстрактный класс Shape.
+ * 1) Реализует методы родительского класса (area, perimeter).
+ * 2) Принимает на вход начальные значения private-параметров.
+ * 2) setter-getter методы для работы с private-параметрами.
+ * 3) Содержит методы с реализацией расчетов и валидацией геометрической фигуры.
+ */
 
 public abstract class TriangleShape extends Shape {
+	
 	// Сторона a
 	private double aSide;
+	
 	// Сторона b
 	private double bSide;	
+	
 	// Сторона c
 	private double cSide;	
 	
-	public TriangleShape() {
-		this.aSide = 0;
-		this.bSide = 0;
-		this.cSide = 0;
-	}
 	
 	public TriangleShape(double aSide, double bSide, double cSide) {
 		this.aSide = aSide;
@@ -21,24 +26,37 @@ public abstract class TriangleShape extends Shape {
 		this.cSide = cSide;
 	}
 	
+	
+	// Проверка валидности треугольника
+	protected void validTriangle(double aSide, double bSide, double cSide) {
+		if ((aSide + bSide < cSide) || (aSide + cSide < bSide) || (bSide + cSide < aSide)) {
+			throw new IllegalArgumentException("Заданный треугольник не может существовать!");
+		}
+	}
+	
+	// Проверка на значения > 0;
+	protected void validAboveZero(double aSide, double bSide, double cSide) {
+		if (aSide < 0 && bSide < 0 && cSide < 0) {
+			throw new IllegalArgumentException("Стороны треугольника не могут быть отрицательными!");
+		}
+	}
+	
+	
 	// Присвоить стороне a значение  
-	// TODO: Добавить валидацию аргумента перед присваиванием
 	public void setSideA(double aSide) {
 		this.aSide = aSide;
 	}
 	
 	// Присвоить стороне b значение 
-	// TODO: Добавить валидацию аргумента перед присваиванием
 	public void setSideB(double bSide) {
 		this.bSide = bSide;
 	}
 	
 	// Присвоить стороне c значение 
-	// TODO: Добавить валидацию аргумента перед присваиванием
 	public void setSideC(double cSide) {
 		this.cSide = cSide;
 	}
-		
+	
 	
 	// Получить сторону a
 	public double getSideA() {
@@ -54,6 +72,7 @@ public abstract class TriangleShape extends Shape {
 	public double getSideC() {
 		return this.cSide;
 	}
+	
 	
 	// Расчет площади
 	@Override 
