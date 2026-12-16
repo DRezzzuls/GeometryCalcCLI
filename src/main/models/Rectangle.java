@@ -58,7 +58,7 @@ public class Rectangle extends RectangleShape {
 	// Форматированный вывод расчетов описанной окружности
 	public void circumscribeCircleInfo() {
 		System.out.printf(
-			"\nОписаная окружность:\n" + 
+			"\nОписанная окружность:\n" + 
 			"C = π * d = π * %.2f = %.2f\n",
 			this.diagonal(), this.circumscribeCircle()
 		);
@@ -69,7 +69,7 @@ public class Rectangle extends RectangleShape {
 		this.validQuadrate(getSideB(), getSideA());	
 		System.out.printf(
 			"\nВписанная окружность:\n" +
-			"C = a / 2 = a / %.2f = %.2f\n",
+			"R = a / 2 = a / %.2f = %.2f\n",
 			this.getSideA(), this.inscribeCircle()
 		);
 	}

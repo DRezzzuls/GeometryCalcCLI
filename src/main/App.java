@@ -30,9 +30,11 @@ public class App {
 				case StateEnum.RUN: { currentState = calculator.mainPage(); break; }
 				case StateEnum.MAIN_MENU_PAGE: { currentState = calculator.mainPage(); break; }
 				case StateEnum.RECTANGLE_PAGE: { currentState = calculator.rectanglePage(); break; }
+				case StateEnum.QUADRATE_PAGE: { currentState = calculator.quadratePage(); break; }
 				case StateEnum.TRIANGLE_PAGE: { currentState = calculator.trianglePage(); break; }
 				case StateEnum.CIRCLE_PAGE: { currentState = calculator.circlePage(); break; }
 				case StateEnum.RECTANGLE_CALC: { currentState = calculator.rectangleCalc(); break; }
+				case StateEnum.QUADRATE_CALC: { currentState = calculator.quadrateCalc(); break; }
 				case StateEnum.TRIANGLE_CALC: { currentState = calculator.triangleCalc(); break; }
 				case StateEnum.CIRCLE_CALC: { currentState = calculator.circleCalc(); break; }
 				default: { currentState = calculator.retryError(currentState); break; }

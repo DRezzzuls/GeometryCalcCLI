@@ -57,7 +57,7 @@ public abstract class CircleShape extends Shape {
 	
 	// Расчитать диаметр окружности
 	public double diamerer() {
-		 return this.radius;
+		 return 2 * radius;
 	}
 
 }

@@ -16,12 +16,11 @@ public abstract class RectangleShape extends Shape{
 	// Сторона b
 	private double bSide;	
 	
-	
+	// Конструктор для прямоугольника
 	public RectangleShape(double aSide, double bSide) {
 		this.aSide = aSide;
 		this.bSide = bSide;
 	}
-	
 	
 	// Проверка равенства сторон (нужно для квадрата)
 	protected void validQuadrate(double aSide, double bSide) {
@@ -32,7 +31,7 @@ public abstract class RectangleShape extends Shape{
 	
 	// Валидация отризательных параметров
 	protected void validAboveZero(double aSide, double bSide) {
-		if (aSide < 0 && bSide < 0) {
+		if (aSide < 0 || bSide < 0) {
 			throw new IllegalArgumentException("Стороны прямоугольника не могут быть отрицательными!");
 		}
 	}
@@ -78,7 +77,7 @@ public abstract class RectangleShape extends Shape{
 	
 	// Расчет описанной окружности
 	public double circumscribeCircle() {
-		return Math.sqrt(Math.pow(aSide, 2) + Math.pow(bSide, 2)) / 2;
+		return Math.PI * this.diagonal();
 	}
 
 	// Расчет вписанной окружности (только для квадрата)

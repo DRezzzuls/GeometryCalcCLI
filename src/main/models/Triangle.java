@@ -47,7 +47,7 @@ public class Triangle extends TriangleShape {
 	public void areaInfo() {
 		System.out.printf(
 			"\nПлощадь:\n" +
-			"S = p * (p − a) * (p − b) * (p − c) = p * (p − a) * (p − b) * (p − c) = %.2f\n", 
+			"S = sqrt(p * (p − a) * (p − b) * (p − c)) = sqrt(%.2f * (%.2f − %.2f) * (%.2f − %.2f) * (%.2f − %.2f)) = %.2f\n", 
 			this.seimPerimeter(),
 			this.seimPerimeter(),
 			this.getSideA(), 

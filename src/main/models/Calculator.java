@@ -43,7 +43,7 @@ public class Calculator {
 				"Выберите геометрическую фигуру:         \n" + 
 				"----------------------------------------\n" +
 				"1) Прямоугольник\n" +
-				"2) Квадрат\n" +
+				"2) Квадрат\n" + 
 				"3) Треугольник\n" +
 				"4) Окружность\n" +
 				"5) Выход\n" +
@@ -54,7 +54,7 @@ public class Calculator {
 			int choice = input.inputInt();
 			switch (choice) {
 				case 1: { return StateEnum.RECTANGLE_PAGE; }
-				case 2: { return StateEnum.RECTANGLE_PAGE; }
+				case 2: { return StateEnum.QUADRATE_PAGE; }
 				case 3: { return StateEnum.TRIANGLE_PAGE; }
 				case 4: { return StateEnum.CIRCLE_PAGE; }
 				case 5: { return StateEnum.TERMINATED; }
@@ -77,10 +77,10 @@ public class Calculator {
 	 */
 	public StateEnum rectanglePage() {
 		try {
-			System.out.print("Введите длину прямоугольника a: ");
+			System.out.print("Введите длину стороны прямоугольника a: ");
 			double aSide = input.inputDouble();
 			
-			System.out.print("Введите ширину прямоугольника b: ");
+			System.out.print("Введите ширину стороны прямоугольника b: ");
 			double bSide = input.inputDouble();
 			
 			rectangle = new Rectangle(aSide, bSide);
@@ -92,15 +92,29 @@ public class Calculator {
 		}
 	}
 	
-	public StateEnum trianglePage() {
+	public StateEnum quadratePage() {
 		try {
-			System.out.print("Введите длину треугольника a: ");
+			System.out.print("Введите длину стороны квадрата a: ");
 			double aSide = input.inputDouble();
 			
-			System.out.print("Введите ширину треугольника b: ");
+			rectangle = new Rectangle(aSide, aSide);
+			return StateEnum.QUADRATE_CALC;
+			
+		} catch (Throwable e) {
+			System.out.println(e.getMessage());
+			return retryError(StateEnum.QUADRATE_PAGE);
+		}
+	}
+	
+	public StateEnum trianglePage() {
+		try {
+			System.out.print("Введите длину стороны треугольника a: ");
+			double aSide = input.inputDouble();
+			
+			System.out.print("Введите ширину стороны треугольника b: ");
 			double bSide = input.inputDouble();
 			
-			System.out.print("Введите ширину треугольника с: ");
+			System.out.print("Введите ширину стороны треугольника с: ");
 			double cSide = input.inputDouble();
 			
 			triangle = new Triangle(aSide, bSide, cSide);
@@ -139,11 +153,11 @@ public class Calculator {
 			
 			System.out.print(
 				"Выберите действие:\n" +
-				"1) Периметр P = 2(a + b)\n" +
-				"2) Площадь  S = a * b\n" +
-				"3) Диагональ d = sqrt(a^2 + b^2)\n" +
-				"4) Длина описанной окружности C = π * d\n" +
-				"5) Радиус вписанной окружности R = a / 2 (только квадрат)\n" +
+				"1) Периметр\n" +
+				"2) Площадь\n" +
+				"3) Диагональ\n" +
+				"4) Длина описанной окружности\n" +
+				"5) Радиус вписанной окружности (только квадрат)\n" +
 				"6) Ввести новые параметры\n" +
 				"7) Выход\n" +
 				"\n" +
@@ -173,15 +187,55 @@ public class Calculator {
 		}
 	}
 	
+	public StateEnum quadrateCalc() {	
+		try {
+			rectangle.info();
+			
+			System.out.print(
+				"Выберите действие:\n" +
+				"1) Периметр\n" +
+				"2) Площадь\n" +
+				"3) Диагональ\n" +
+				"4) Длина описанной окружности\n" +
+				"5) Радиус вписанной окружности\n" +
+				"6) Ввести новые параметры\n" +
+				"7) Выход\n" +
+				"\n" +
+				"Ваш выбор: "
+			);
+			
+			int choice = input.inputInt();
+			switch (choice) {
+				case 1: { rectangle.perimeterInfo(); break; }
+				case 2: { rectangle.areaInfo(); break; }
+				case 3: { rectangle.diagonalInfo(); break; }
+				case 4: { rectangle.circumscribeCircleInfo(); break; }
+				case 5: { rectangle.inscribeCircleInfo(); break; }
+				case 6: { return StateEnum.QUADRATE_PAGE; }
+				case 7: { return StateEnum.MAIN_MENU_PAGE; }
+				default: { return retryError(StateEnum.QUADRATE_CALC); }
+			}
+			
+			System.out.println("\nНажмите Enter чтобы продолжить\n");
+			input.hasInputAccept();
+			
+			return StateEnum.QUADRATE_CALC;
+		
+		} catch (Throwable e) {
+			System.out.println(e.getMessage());
+			return retryError(StateEnum.QUADRATE_CALC);
+		}
+	}
+	
 	public StateEnum triangleCalc() {
 		try {
 			triangle.info();
 			
 			System.out.print(
 				"Выберите действие:\n" +
-				"1) Периметр P = a + b + c\n" +
-				"2) Площадь  S = p * (p − a) * (p − b) * (p − c)\n" +
-				"3) Длина описанной окружности C = 2 * π * R\n" +
+				"1) Периметр\n" +
+				"2) Площадь\n" +
+				"3) Длина описанной окружности\n" +
 				"4) Ввести новые параметры\n" +
 				"5) Выход\n" +
 				"\n" +
@@ -215,9 +269,9 @@ public class Calculator {
 			
 			System.out.print(
 				"Выберите действие:\n" +
-				"1) Длинна окружности P = 2(a + b)\n" +
-				"2) Площадь  S = a * b\n" +
-				"3) Диаметр d = r^2\n" +
+				"1) Длинна окружности\n" +
+				"2) Площадь\n" +
+				"3) Диаметр\n" +
 				"4) Ввести новые параметры\n" +
 				"5) Выход\n" +
 				"\n" +

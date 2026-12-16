@@ -36,7 +36,7 @@ public abstract class TriangleShape extends Shape {
 	
 	// Проверка на значения > 0;
 	protected void validAboveZero(double aSide, double bSide, double cSide) {
-		if (aSide < 0 && bSide < 0 && cSide < 0) {
+		if (aSide < 0 || bSide < 0 || cSide < 0) {
 			throw new IllegalArgumentException("Стороны треугольника не могут быть отрицательными!");
 		}
 	}
@@ -94,7 +94,7 @@ public abstract class TriangleShape extends Shape {
 	
 	// Расчет радиуса описанной окружности
 	public double radiusCircumscribeCircle() {
-		return (this.aSide * this.bSide * this.cSide) / 4 * this.area();
+		return (this.aSide * this.bSide * this.cSide) / (4 * this.area());
 	}
 	
 	// Расчет длинны описанной окружности

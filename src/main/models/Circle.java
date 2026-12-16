@@ -32,7 +32,7 @@ public class Circle extends CircleShape {
 	public void areaInfo() {
 		System.out.printf(
 			"\nПлощадь:\n" +
-			"S = PI * r^2 = 3.14 * %f.2f^2 = %.2f\n", 
+			"S = PI * r ^ 2 = 3.14 * %.2f ^ 2 = %.2f\n", 
 			this.getRadius(), this.area()
 		);
 	}
@@ -50,7 +50,7 @@ public class Circle extends CircleShape {
 	public void diameterInfo() {
 		System.out.printf(
 			"\nДиаметр:\n" +
-			"d = r^2 = %.2f^2 = %.2f\n", 
+			"d = 2 * r = 2 * %.2f = %.2f\n", 
 			this.getRadius(), this.diamerer()
 		);
 	}
