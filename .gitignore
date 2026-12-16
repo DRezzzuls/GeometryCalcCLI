@@ -1,5 +1,6 @@
-.settings
-.metadata
-bin
+.settings/
+.metadata/
+bin/
+*.class
 .classpath
 .project
